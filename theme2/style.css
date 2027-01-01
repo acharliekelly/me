@@ -55,7 +55,7 @@ nav a {
   letter-spacing: -.035em;
 }
 
-nav a:is(:hover, :focus-visible) { color: #36278e; }
+nav a:is(:hover, :focus-visible) { color: #d76620; }
 nav a:is(:hover, :focus-visible)::before {
   content: "=>";
   position: absolute;
