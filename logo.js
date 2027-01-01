@@ -1,7 +1,8 @@
 
 
 function isDev() {
-  return process.env.NODE_ENV === 'development';
+  return process.env.NODE_ENV === 'development' || 
+    window.location.hostname == 'localhost';
 }
 
 function getLogo() {
