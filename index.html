@@ -2,46 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <title>a Charlie Kelly</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Charlie Kelly's personal website and portfolio">
+  <meta name="description" content="Charlie Kelly's homepage and portfolio">
   <meta name="author" content="Charlie Kelly">
   <meta name="keywords" content="Charlie Kelly, personal website, portfolio, artwork, data art, GitHub, LinkedIn">
   
-  <meta property="og:title" content="Charlie Kelly's Personal Website" />
+  <meta property="og:title" content="Charlie Kelly's Home Page" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://acharliekelly.me" />
   <meta property="og:image" content="/ogHomePage.png" />
-  <meta property="og:description" content="Charlie Kelly's personal website and portfolio" />
+  <meta property="og:description" content="Charlie Kelly's homepage and portfolio" />
 
- 
-  <title>a Charlie Kelly</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="logo.png">
+   <link rel="icon" href="logo.png">
    <script src="logo.js" defer></script>
-  <script src="geometry.js" defer></script>
+  
+
+  <link id="theme_style" rel="stylesheet" href="themes/og/style.css">
 </head>
 <body>
   <main>
     <h1>
-      <a href="./theme2/index.html" class="view" title="Alternate View">Charlie Kelly</a>
+      <a id="theme_link" href="?theme=geometry" class="view" title="Alternate View">Charlie Kelly</a>
     </h1>
-    <svg viewBox="-400 -400 800 800" aria-hidden="true">
-      <defs>
-        <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-330" x2="330">
-          <stop stop-color="#86ffd3"/>
-          <stop offset=".55" stop-color="#7bdaff"/>
-          <stop offset="1" stop-color="#aaa4ff"/>
-        </linearGradient>
-      </defs>
-      <g fill="none" stroke="url(#ink)" stroke-width="1.1" stroke-opacity=".82"></g>
-    </svg>
+
+    <div id="theme_container"></div>
+
     <nav aria-label="My work and profiles">
-      <a href="https://cantimaginewhy.com/">Artwork<small>cantimaginewhy.com</small></a>
-      <a href="https://datart.acharliekelly.me/">Data Art<small>datart.acharliekelly.me</small></a>
-      <a href="https://github.com/acharliekelly">GitHub profile<small>github.com/acharliekelly</small></a>
-      <a href="https://linkedin.com/in/acharliekelly">LinkedIn profile<small>linkedin.com/in/acharliekelly</small></a>
-      <a href="https://acharliekelly.github.io/">Professional portfolio<small>acharliekelly.github.io</small></a>
+      <a data-key="cantimaginewhy" href="https://cantimaginewhy.com/">Artwork<small>cantimaginewhy.com</small></a>
+      <a data-key="datart" href="https://datart.acharliekelly.me/">Data Art<small>datart.acharliekelly.me</small></a>
+      <a data-key="github" href="https://github.com/acharliekelly">GitHub profile<small>github.com/acharliekelly</small></a>
+      <a data-key="linkedin" href="https://linkedin.com/in/acharliekelly">LinkedIn profile<small>linkedin.com/in/acharliekelly</small></a>
+      <a data-key="portfolio" href="https://acharliekelly.github.io/">Professional portfolio<small>acharliekelly.github.io</small></a>
     </nav>
   </main>
+  <script>
+    const requestedTheme = new URLSearchParams(window.location.search).get('theme');
+    const theme = requestedTheme === 'geometry' ? 'geometry' : 'og';
+    const nextTheme = theme === 'og' ? 'geometry' : 'og';
+
+    document.getElementById('theme_link').href = `?theme=${nextTheme}`;
+    document.getElementById('theme_style').href = `themes/${theme}/style.css`;
+
+    async function loadTheme() {
+      const response = await fetch(`themes/${theme}/container.html`);
+      if (!response.ok) throw new Error(`Could not load ${theme} theme: ${response.status}`);
+      document.getElementById('theme_container').innerHTML = await response.text();
+
+      const script = document.createElement('script');
+      script.src = `themes/${theme}/actions.js`;
+      document.body.append(script);
+    }
+
+    loadTheme().catch(error => console.error(error));
+  </script>
 </body>
 </html>

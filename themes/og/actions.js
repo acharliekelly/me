@@ -1,5 +1,5 @@
 const links = document.querySelectorAll('nav a');
-const images = document.querySelectorAll('.preview-container img');
+const images = document.querySelectorAll('#theme_container img');
 
 function showPreview(key) {
   images.forEach(image => {
