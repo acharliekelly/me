@@ -23,7 +23,7 @@
 <body>
   <main>
     <h1>
-      <a id="theme_link" href="?theme=geometry" class="view" title="Alternate View">Charlie Kelly</a>
+      <a id="theme_link" href="?" class="view" title="Alternate View">Charlie Kelly</a>
     </h1>
 
     <div id="theme_container"></div>
@@ -36,25 +36,6 @@
       <a data-key="portfolio" href="https://acharliekelly.github.io/">Professional portfolio<small>acharliekelly.github.io</small></a>
     </nav>
   </main>
-  <script>
-    const requestedTheme = new URLSearchParams(window.location.search).get('theme');
-    const theme = requestedTheme === 'geometry' ? 'geometry' : 'og';
-    const nextTheme = theme === 'og' ? 'geometry' : 'og';
-
-    document.getElementById('theme_link').href = `?theme=${nextTheme}`;
-    document.getElementById('theme_style').href = `themes/${theme}/style.css`;
-
-    async function loadTheme() {
-      const response = await fetch(`themes/${theme}/container.html`);
-      if (!response.ok) throw new Error(`Could not load ${theme} theme: ${response.status}`);
-      document.getElementById('theme_container').innerHTML = await response.text();
-
-      const script = document.createElement('script');
-      script.src = `themes/${theme}/actions.js`;
-      document.body.append(script);
-    }
-
-    loadTheme().catch(error => console.error(error));
-  </script>
+  <script src="themes.js"></script>
 </body>
 </html>

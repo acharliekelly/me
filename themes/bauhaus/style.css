@@ -1,0 +1,13 @@
+@import "../layout.css";
+
+body {
+  background: #f4ead7;
+  color: #181816;
+  --accent: #b52915;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+}
+h1 { font-weight: 900; line-height: .95; letter-spacing: -.07em; }
+nav { letter-spacing: -.045em; }
+nav a { border-top: 3px solid; width: 88%; padding-top: .2em; }
+small { letter-spacing: normal; }
