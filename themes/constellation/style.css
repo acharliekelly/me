@@ -1,0 +1,11 @@
+@import "../layout.css";
+
+body {
+  background: radial-gradient(ellipse at 72% 50%, #252045, #090a18 65%);
+  color: #fff6e5;
+  --accent: #ffc578;
+  font-family: system-ui, sans-serif;
+}
+h1 { font-weight: 300; }
+nav { font-weight: 300; }
+small { color: #a7b4d6; }
