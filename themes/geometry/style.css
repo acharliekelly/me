@@ -28,11 +28,13 @@ h1 a.view {
 h1 a.view:is(:hover, :focus-visible) { color: #8effd1; }
 h1 a.view:focus-visible { outline-offset: 6px; }
 
-svg {
+#theme_container {
   grid-area: 1 / 2 / 3 / 3;
   width: 100%;
   max-height: 97svh;
 }
+
+svg { width: 100%; max-height: 97svh; }
 
 nav {
   align-self: start;
@@ -75,7 +77,8 @@ small {
     box-sizing: border-box;
   }
   h1 { font-size: 2.4rem; margin: 0; }
-  svg { grid-area: auto; height: min(34svh, 80vw); margin: .5rem 0; }
+  #theme_container { grid-area: auto; margin: .5rem 0; }
+  svg { height: min(34svh, 80vw); }
   nav { gap: 1rem; }
   small { font-size: .8rem; }
 }
